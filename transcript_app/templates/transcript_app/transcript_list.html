@@ -1,0 +1,37 @@
+{% extends "transcript_app/base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Transcript Records</h2>
+  <a href="{% url 'add_transcript' %}" class="btn btn-success mb-3">Add New Transcript</a>
+
+  {% if transcripts %}
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Grade</th>
+          <th>Marks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in transcripts %}
+        <tr>
+          <td>{{ t.student.name }}</td>
+          <td>{{ t.course.name }}</td>
+          <td>{{ t.grade }}</td>
+          <td>{{ t.marks }}</td>
+          <td>
+            <a href="{% url 'edit_transcript' t.id %}" class="btn btn-primary btn-sm">Edit</a>
+            <a href="{% url 'delete_transcript' t.id %}" class="btn btn-danger btn-sm">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No transcripts found.</p>
+  {% endif %}
+</div>
+{% endblock %}

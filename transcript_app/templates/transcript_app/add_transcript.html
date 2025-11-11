@@ -1,0 +1,53 @@
+{% extends "transcript_app/base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary fw-bold mb-4">➕ Add New Transcript</h2>
+
+    <div class="card shadow-lg p-4 rounded-4">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label fw-bold">Student</label>
+                {{ form.student }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Course</label>
+                {{ form.course }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Grade</label>
+                {{ form.grade }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Marks</label>
+                {{ form.marks }}
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm">
+                    Save Transcript
+                </button>
+                <a href="{% url 'transcript_list' %}" class="btn btn-secondary btn-lg rounded-pill ms-3">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.card {
+  border: none;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: scale(1.02);
+}
+</style>
+
+{% endblock %}
