@@ -99,9 +99,19 @@ def delete_transcript(request, pk):
     return redirect('transcript_list')
 
 
-def dashboard(request):
-    return render(request, 'transcript_app/dashboard.html')
+#def dashboard(request):
+  #  return render(request, 'transcript_app/dashboard.html')
 
+def dashboard(request):
+    total_students = Student.objects.count()
+    total_courses = Course.objects.count()
+    total_transcripts = Transcript.objects.count()
+    context = {
+        "total_students": total_students,
+        "total_courses": total_courses,
+        "total_transcripts": total_transcripts,
+    }
+    return render(request, 'transcript_app/dashboard.html', context)
 
 # -------------------- BLOCKCHAIN VIEWS --------------------
 
